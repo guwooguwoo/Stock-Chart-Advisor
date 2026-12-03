@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+​<!-- 인터넷 통신 (Groq / Gemini API 호출) -->
+<uses-permission android:name="android.permission.INTERNET" />
+​<!-- 다른 앱 위에 플로팅 버튼 및 결과창 띄우기 권한 -->
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+​<!-- Android 14(갤럭시 S24) 필수: 화면 캡처용 포그라운드 서비스 권한 -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+​<application
+android:allowBackup="false"
+android:label="AI 차트 어드바이저"
+android:supportsRtl="true"
+android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+​<activity
+android:name=".MainActivity"
+android:exported="true">
+<intent-filter>
+<action android:name="android.intent.action.MAIN" />
+<category android:name="android.intent.category.LAUNCHER" />
+</intent-filter>
+</activity>
+​<!-- 백그라운드 오버레이 및 화면 캡처 전담 서비스 -->
+<service
+android:name=".OverlayService"
+android:enabled="true"
+android:exported="false"
+android:foregroundServiceType="mediaProjection" />
+</application>
+​</manifest>
