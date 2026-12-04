@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "StockChartAdvisor"
 include(":app")
+
